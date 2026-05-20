@@ -74,7 +74,6 @@
     const ctx = canvas.getContext("2d");
     const ballActor = document.getElementById("ball-actor");
     const drawBtn = document.getElementById("draw-btn");
-    
     const inputNums = document.getElementById("user-nums");
     const inputMiz = document.getElementById("edittextmiz");
     const inputPeye = document.getElementById("edittextpeye");
@@ -157,19 +156,18 @@
                 <button class="btn-m" style="background:#0f0; color:#000" id="btn-confirm-wi">WI</button>
             </div>
         `;
-        
-        // Atache evènman WI an dirèkteman
         document.getElementById("btn-confirm-wi").onclick = confirmStart;
     };
 
     function confirmStart() {
-        // 1. Pran valè nan edittextmiz
         const mizVal = inputMiz.value;
-        
-        // 2. FÒSE valè a antre nan edittextpeye touswit
         inputPeye.value = mizVal.toString();
         
-        // 3. Reset lòt bagay yo
+        // VOYE BAY SKETCHWARE (edittextPeye)
+        if(window.Android) {
+            window.Android.voyeKòb("peye", mizVal.toString());
+        }
+
         modal.style.display = "none";
         drawBtn.disabled = true;
         isLive = true;
@@ -227,8 +225,12 @@
         if(mine.includes(res[1])) totalWin += mizVal * 50;
         if(mine.includes(res[2])) totalWin += mizVal * 25;
 
-        // Mete nan edittextgenyen
         inputGenyen.value = totalWin.toString();
+
+        // VOYE BAY SKETCHWARE (edittextGenyen)
+        if(window.Android) {
+            window.Android.voyeKòb("genyen", totalWin.toString());
+        }
 
         setTimeout(() => {
             modal.style.display = "flex";
